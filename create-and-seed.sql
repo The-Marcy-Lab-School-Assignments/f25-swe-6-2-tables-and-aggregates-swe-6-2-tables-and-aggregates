@@ -32,15 +32,34 @@
 -- ============================================================
 -- Step 1: Create the database
 -- ============================================================
-
+DROP DATABASE IF EXISTS bookstore_db;
+CREATE DATABASE bookstore_db;
+\c bookstore_db
 
 
 -- ============================================================
--- Step 2: Create the table
+-- Step 2: Create the table -title, author, genre, price, pages, in_stock
 -- ============================================================
-
+CREATE TABLE books (
+ book_id SERIAL PRIMARY KEY,
+ title TEXT NOT NULL,
+ author TEXT NOT NULL,
+ genre TEXT NOT NULL,
+ price NUMERIC(6,2) NOT NULL,
+ pages INT NOT NULL,
+ in_stock BOOLEAN DEFAULT TRUE
+);
 
 
 -- ============================================================
 -- Step 3: Insert seed data (at least 8 rows)
 -- ============================================================
+INSERT INTO books (title, author, genre, price, pages) VALUES 
+('The Giving Tree', 'Shel Silverstein', 'Picture Book', 9.99, 64),
+('Green Eggs and Ham', 'Dr.Seuss', 'Picture Book', 9.99, 20),
+('The Lorax', 'Dr.Seuss', 'Picture Book', 9.99, 64),
+('The Great Gatspy', 'F. Scott Fitzgerald', 'Literary Fiction', 14.99, 218),
+('To Kill a Mocking Bird', 'Harper Lee', 'Southern Gothic', 14.99, 281),
+('1984', 'George Orwell', 'Dystopian', 14.99, 328),
+('One Hundred Years of Solitude', 'Gabriel Garcia Marquez', 'Magical Realism', 19.99, 448),
+('The Stranger', 'Albert Camus', 'Philosophical Fiction', 19.99, 144);
