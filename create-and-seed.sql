@@ -3,7 +3,40 @@
 --
 --   A. A restaurant menu
 --      Suggested columns: name, cuisine, price, vegetarian, calories, available
---
+DROP DATABASE IF EXISTS restaurant_db;
+
+CREATE DATABASE restaurant_db;
+
+\ c restaurant_db;
+
+CREATE TABLE menu (
+  product_id SERIAL PRIMARY KEY,
+  name TEXT NOT NULL UNIQUE,
+  cuisine TEXT NOT NULL,
+  price NUMERIC NOT NULL,
+  is_vegetarian BOOLEAN NOT NULL,
+  calories INT NOT NULL,
+  is_available BOOLEAN NOT NULL DEFAULT true
+);
+
+INSERT INTO
+  menu (name, cuisine, price, is_vegetarian, calories)
+VALUES
+  ('Margherita Pizza', 'Italian', 14, True, 800),
+  ('Butter Chicken', 'Indian', 18, False, 490),
+  ('Beef Tacos', 'Mexican', 13, False, 520),
+  ('Pad Thai', 'Thai', 16, False, 640),
+  (
+    'Falafel Wrap',
+    'Middle Eastern',
+    11,
+    True,
+    580
+  ),
+  ('Greek Salad', 'Greek', 12, True, 320),
+  ('Cheeseburger', 'American', 15, False, 860),
+  ('Shakshuka', 'North African', 13, True, 410);
+
 --   B. A music library
 --      Suggested columns: title, artist, genre, year, duration_seconds, streams
 --
@@ -28,19 +61,12 @@
 --   [ ] The table has at least one `DEFAULT` value
 --   [ ] The table has at least one `UNIQUE` constraint
 --   [ ] The table has at least 8 rows of seed data inserted
-
 -- ============================================================
 -- Step 1: Create the database
 -- ============================================================
-
-
-
 -- ============================================================
 -- Step 2: Create the table
 -- ============================================================
-
-
-
 -- ============================================================
 -- Step 3: Insert seed data (at least 8 rows)
 -- ============================================================
